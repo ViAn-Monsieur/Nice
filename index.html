@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .box {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        .result {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .btn {
+            margin: 20px 0;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #058d0a;
+        }
+
+        .picture img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .resultText {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="background-music" autoplay loop>
+        <source src="./img/cottagecore-17463.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="box">
+        <h2>Ê ku, đi đánh cầu lông không?</h2>
+        <div class="btn">
+            <button class="agree" onclick="agreeResult()">Đi</button>
+            <button class="disagree" onclick="disagreeResult()">Không</button>
+        </div>
+        <div class="picture">
+            <img src="img/badminton-sport.gif" alt="Ảnh cầu lông">
+        </div>
+    </div>
+    <div class="result">
+        <div class="resultText"></div>
+        <div class="picture">
+            <img src="img/giphy.gif" alt="Ảnh cầu lông">
+        </div>
+        <button onclick="Undo()"> Quay lai</button>
+    </div>
+    <script>
+        const box = document.querySelector('.box');
+        const result = document.querySelector('.result');
+        const agreeBtn = document.querySelector('.agree');
+        const disagreeBtn = document.querySelector('.disagree');
+        const resultText = document.querySelector('.resultText');
+        const messageDisagree = [
+            'Are you sure?',
+            'Cho you suy nghĩ lại đó',
+            'Me hơi mất kiên nhẫn với you rồi đó',
+            'Đừng để me nóng, hơi mệt',
+            'Cho you cơ hội cuối'
+        ]
+        const messageResult = [
+            'Vậy coi phải đỡ mất thời gian không, cứ phải để anh lóng !!!',
+            'Lẹt go thôi bấy bề 😆😆😆'
+        ]
+        let disagreeIndex = 0;
+        let resultIndex = 0;
+
+        function agreeResult() {
+            box.style.display = 'none';
+            result.style.display = 'flex';
+            agreeBtn.style.fontSize = '16px';
+            disagreeBtn.style.fontSize = '16px';
+            disagreeBtn.innerText = 'Không';
+            if (resultIndex == 0) {
+                resultText.innerHTML = messageResult[1];
+            } else {
+                resultText.innerHTML = messageResult[0];
+            }
+            disagreeIndex = 0;
+            resultIndex = 0;
+        }
+
+        function disagreeResult() {
+            disagreeBtn.innerText = messageDisagree[disagreeIndex % messageDisagree.length];
+            agreeBtn.style.fontSize = (20 + disagreeIndex * 5) + "px";
+             disagreeBtn.style.fontSize = Math.max(20 - disagreeIndex, 0) + "px";
+            if (disagreeIndex >= 2){
+                resultIndex = 1;
+            }
+            disagreeIndex++;
+        }
+
+        function Undo() {
+            result.style.display = 'none';
+            box.style.display = 'flex';
+        }
+
+        result.style.display = 'none';
+    </script>
+</body>
+
+</html>
